@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>A Universe Made Just For You ❤️</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #170c2d, #50234f, #160e32);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 20px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.active {
+    display: flex;
+}
+
+h1 {
+    color: #ffb9df;
+    font-size: 35px;
+}
+
+h2 {
+    color: #ffd0e9;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+button {
+    background: #ff8bc5;
+    color: #38152d;
+    border: none;
+    border-radius: 25px;
+    padding: 13px 25px;
+    margin: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+.card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 18px;
+    padding: 22px;
+    margin: 12px;
+    max-width: 480px;
+    width: 100%;
+}
+
+.star {
+    font-size: 40px;
+    display: inline-block;
+    margin: 10px;
+    cursor: pointer;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px pink; }
+    to { text-shadow: 0 0 25px white; }
+}
+
+.envelope {
+    font-size: 85px;
+    cursor: pointer;
+}
+
+.flower {
+    font-size: 90px;
+    animation: bloom 2s infinite alternate;
+}
+
+@keyframes bloom {
+    from { transform: scale(0.7); }
+    to { transform: scale(1.2); }
+}
+
+.cake {
+    font-size: 100px;
+}
+
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+    animation: glow 1.5s infinite alternate;
+}
+
+.memory {
+    background: #ffe0ed;
+    color: #62264b;
+    padding: 18px;
+    border-radius: 12px;
+    margin: 10px;
+    width: 220px;
+}
+
+#message {
+    color: #ffd1e8;
+    font-size: 20px;
+    margin: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1: WELCOME -->
+
+<section class="screen active" id="screen1">
+
+<h1>🌌 A Universe Made Just For You 🌌</h1>
+
+<p>
+Somewhere among billions of stars,<br>
+you are my favourite.
+</p>
+
+<h2>Happy Birthday, Princess! ❤️</h2>
+
+<p>A special little world is waiting for you.</p>
+
+<button onclick="showScreen(2)">
+Enter Your Universe ✨
+</button>
+
+</section>
+
+
+<!-- SCREEN 2: MEMORIES -->
+
+<section class="screen" id="screen2">
+
+<h1>📸 Our Beautiful Memories</h1>
+
+<p>
+Every moment with you is special.
+</p>
+
+<div class="card">
+<div class="memory">❤️ Our First Memory</div>
+<div class="memory">💕 Your Beautiful Smile</div>
+<div class="memory">🌸 My Favourite Moments</div>
+</div>
+
+<p>
+More beautiful memories are waiting for us.
+</p>
+
+<button onclick="showScreen(3)">Next Surprise 💌</button>
+
+</section>
+
+
+<!-- SCREEN 3: LOVE LETTER -->
+
+<section class="screen" id="screen3">
+
+<h1>💌 A Letter From My Heart</h1>
+
+<div class="envelope" onclick="openLetter()">💌</div>
+
+<p>Touch the envelope to open your letter.</p>
+
+<div class="card" id="letter" style="display:none">
+
+<h2>My Dearest ❤️</h2>
+
+<p>
+You make ordinary days beautiful.
+Your smile brings happiness to my heart.
+I am grateful to have you in my life.
+</p>
+
+<p>
+You are precious, special and loved.
+</p>
+
+<h2>With lots of love ❤️</h2>
+
+</div>
+
+<button onclick="showScreen(4)">Next Surprise 🌌</button>
+
+</section>
+
+
+<!-- SCREEN 4: MAGICAL UNIVERSE -->
+
+<section class="screen" id="screen4">
+
+<h1>✨ Your Magical Universe</h1>
+
+<p>Touch the stars to discover little surprises.</p>
+
+<div>
+<span class="star" onclick="starMessage(1)">⭐</span>
+<span class="star" onclick="starMessage(2)">🌟</span>
+<span class="star" onclick="starMessage(3)">💫</span>
+<span class="star" onclick="starMessage(4)">✨</span>
+</div>
+
+<div id="message"></div>
+
+<div class="flower">🌹</div>
+
+<p>A flower that blooms just for you.</p>
+
+<button onclick="showScreen(5)">Celebrate Your Birthday 🎂</button>
+
+</section>
+
+
+<!-- SCREEN 5: BIRTHDAY CELEBRATION -->
+
+<section class="screen" id="screen5">
+
+<h1>🎂 Your Special Birthday</h1>
+
+<div class="cake">🎂</div>
+
+<p>Make a wish and blow out your candles!</p>
+
+<button onclick="blowCandles()">
+Blow Out Candles 🕯️
+</button>
+
+<div id="cakeMessage"></div>
+
+<button onclick="showScreen(6)">One Last Surprise 🎁</button>
+
+</section>
+
+
+<!-- SCREEN 6: GIFT -->
+
+<section class="screen" id="screen6">
+
+<h1>🎁 A Special Gift For You</h1>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<p>Touch the gift box to open it.</p>
+
+<div class="card" id="giftMessage" style="display:none">
+
+<h2>❤️ You Are My Favourite Person ❤️</h2>
+
+<p>
+If I could choose one person to meet
+in every lifetime, it would always be you.
+</p>
+
+<h1>Happy Birthday, My Love! 💕</h1>
+
+<p>
+Made with ❤️ and a little bit of code.
+</p>
+
+</div>
+
+<button onclick="showScreen(1)">Experience Again ↻</button>
+
+</section>
+
+
+<script>
+
+// CHANGE BETWEEN SCREENS
+
+function showScreen(number) {
+
+    let screens = document.querySelectorAll(".screen");
+
+    screens.forEach(function(screen) {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number)
+    .classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+
+// OPEN LOVE LETTER
+
+function openLetter() {
+
+    document.getElementById("letter")
+    .style.display = "block";
+
+}
+
+
+// STAR SURPRISES
+
+function starMessage(number) {
+
+    let messages = [
+        "You are the brightest star in my universe ❤️",
+        "Your smile makes my day beautiful 🌸",
+        "You deserve all the happiness in the world 💕",
+        "You will always be special to me ✨"
+    ];
+
+    document.getElementById("message")
+    .innerHTML = messages[number - 1];
+
+}
+
+
+// BIRTHDAY CAKE
+
+function blowCandles() {
+
+    document.getElementById("cakeMessage")
+    .innerHTML =
+    "<h2>🎉 Your wish is on its way! ❤️</h2>" +
+    "<p>May all your dreams come true!</p>";
+
+}
+
+
+// OPEN GIFT
+
+function openGift() {
+
+    document.getElementById("giftMessage")
+    .style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
